@@ -23,6 +23,19 @@ class Solution:
 
         return inorder
 
+    def inorderTraversal_recursion(self, root: TreeNode | None) -> list[int]:
+        inorder = []
+
+        def dfs_inorder(node):
+            if node is None:
+                return
+            dfs_inorder(node.left)
+            inorder.append(node.val)
+            dfs_inorder(node.right)
+
+        dfs_inorder(root)
+        return inorder
+        
 
 def main():
     n3 = TreeNode(3)
@@ -31,6 +44,7 @@ def main():
 
     solution = Solution()
     print(solution.inorderTraversal(n1))
+    print(solution.inorderTraversal_recursion(n1))
 
 if __name__ == "__main__":
     main()
